@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+diffusers[torch]
+transformers
+accelerate
+safetensors
+torch
+Pillow
+nudenet
+insightface
+opencv-python-headless
+ffmpeg-python
+python-dotenv

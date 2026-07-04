@@ -1,0 +1,25 @@
+version: "3.8"
+services:
+  generator:
+    build: .
+    runtime: nvidia
+    environment:
+      - HUGGINGFACE_TOKEN=${HUGGINGFACE_TOKEN}
+      - MODEL_ID=${MODEL_ID:-runwayml/stable-diffusion-v1-5}
+      - AUTH_TOKEN=${AUTH_TOKEN}
+      - ALLOW_ADULT_NSFW=${ALLOW_ADULT_NSFW:-true}
+      - MIN_AGE_THRESHOLD=${MIN_AGE_THRESHOLD:-18}
+      - OUTPUT_DIR=/data/outputs
+    volumes:
+      - ./data:/data
+      - ./models:/models   # optional: mount local model weights here
+      - ./logs:/app/logs
+    ports:
+      - "8080:8080"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
